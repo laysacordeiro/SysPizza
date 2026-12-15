@@ -1,0 +1,31 @@
+CREATE TABLE usuario (
+    id BIGSERIAL PRIMARY KEY,
+
+    nome VARCHAR(150) NOT NULL,
+
+    telefone VARCHAR(20) NOT NULL,
+
+    cpf VARCHAR(11) NOT NULL UNIQUE,
+
+    senha VARCHAR(255) NOT NULL,
+
+    cargo VARCHAR(20) NOT NULL,
+
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT ck_usuario_cargo
+        CHECK (cargo IN ('ADMIN', 'GARCOM', 'PIZZAIOLO'))
+);
+
+CREATE INDEX idx_usuario_cpf
+    ON usuario(cpf);
+
+CREATE INDEX idx_usuario_ativo
+    ON usuario(ativo);
+
+CREATE INDEX idx_usuario_cargo
+    ON usuario(cargo);
