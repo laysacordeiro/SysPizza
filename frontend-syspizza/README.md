@@ -7,3 +7,5 @@
 3. Mantenha o backend SysPizza em execução na porta 8080. O frontend está configurado para desenvolvimento em `http://localhost:5173`.
 
 O login chama `POST /api/auth/login` com `{ "cpf": "...", "senha": "..." }`. Após autenticação, o token JWT e os dados básicos do usuário ficam no `localStorage` para a sessão da interface.
+
+Após entrar como administrador, o painel carrega alertas de estoque e listas de pizzas, produtos, mesas e funcionários da API, enviando o token JWT nas consultas. Caixa e Cozinha exibem “Em desenvolvimento...”. Pedidos também permanece sinalizado como em desenvolvimento até existir um endpoint de pedidos. O backend atual ainda não registra vendas, pagamentos ou despesas, então os resumos financeiros mostram essa indisponibilidade em vez de números simulados.
