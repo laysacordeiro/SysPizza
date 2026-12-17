@@ -69,7 +69,10 @@ public class JwtAuthenticationFilter
                     userDetailsService
                         .loadUserByUsername(cpf);
 
+                // Funcionário desativado perde o acesso na hora,
+                // mesmo com um token ainda válido.
                 if (
+                    userDetails.isEnabled() &&
                     jwtService.validarToken(
                         token,
                         userDetails

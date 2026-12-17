@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS mesas (
+    id BIGSERIAL PRIMARY KEY,
+
+    numero INTEGER NOT NULL,
+
+    capacidade INTEGER NOT NULL,
+
+    status VARCHAR(20) NOT NULL,
+
+    criado_em TIMESTAMP NOT NULL,
+
+    atualizado_em TIMESTAMP NOT NULL,
+
+    CONSTRAINT uk_mesas_numero UNIQUE (numero),
+
+    CONSTRAINT ck_mesas_status
+        CHECK (status IN ('LIVRE', 'OCUPADA', 'INATIVA'))
+);

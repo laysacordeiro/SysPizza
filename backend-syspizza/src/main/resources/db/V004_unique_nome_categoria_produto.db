@@ -1,0 +1,9 @@
+-- Impede nomes repetidos mesmo com diferença entre maiúsculas e minúsculas.
+-- A validação também existe no Service; o índice protege contra dois
+-- cadastros feitos no mesmo instante.
+
+CREATE UNIQUE INDEX IF NOT EXISTS uk_categorias_nome_lower
+    ON categorias (LOWER(nome));
+
+CREATE UNIQUE INDEX IF NOT EXISTS uk_produtos_categoria_nome_lower
+    ON produtos (categoria_id, LOWER(nome));

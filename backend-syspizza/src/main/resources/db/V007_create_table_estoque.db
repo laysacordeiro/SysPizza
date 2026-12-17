@@ -1,0 +1,62 @@
+-- Estoque de tudo que a pizzaria usa ou vende: ingredientes, bebidas,
+-- embalagens etc. Substitui a tabela estoque_pizzas da especificação.
+
+CREATE TABLE IF NOT EXISTS itens_estoque (
+    id BIGSERIAL PRIMARY KEY,
+
+    nome VARCHAR(100) NOT NULL,
+
+    unidade VARCHAR(20) NOT NULL,
+
+    quantidade NUMERIC(12,3) NOT NULL,
+
+    quantidade_minima NUMERIC(12,3) NOT NULL,
+
+    ativo BOOLEAN NOT NULL DEFAULT TRUE,
+
+    criado_em TIMESTAMP NOT NULL,
+
+    atualizado_em TIMESTAMP NOT NULL,
+
+    CONSTRAINT ck_item_estoque_unidade
+        CHECK (unidade IN ('KG', 'G', 'L', 'ML', 'UNIDADE')),
+
+    CONSTRAINT ck_item_estoque_quantidade
+        CHECK (quantidade >= 0 AND quantidade_minima >= 0)
+);
+
+CREATE TABLE IF NOT EXISTS movimentacoes_estoque (
+    id BIGSERIAL PRIMARY KEY,
+
+    item_id BIGINT NOT NULL,
+
+    usuario_id BIGINT NOT NULL,
+
+    tipo VARCHAR(20) NOT NULL,
+
+    quantidade NUMERIC(12,3) NOT NULL,
+
+    saldo NUMERIC(12,3) NOT NULL,
+
+    motivo VARCHAR(200),
+
+    criado_em TIMESTAMP NOT NULL,
+
+    CONSTRAINT ck_movimentacao_tipo
+        CHECK (tipo IN ('ENTRADA', 'SAIDA')),
+
+    CONSTRAINT fk_movimentacao_item
+        FOREIGN KEY (item_id)
+        REFERENCES itens_estoque(id),
+
+    CONSTRAINT fk_movimentacao_usuario
+        FOREIGN KEY (usuario_id)
+        REFERENCES usuario(id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_movimentacao_item
+    ON movimentacoes_estoque(item_id);
+
+-- Só entre os ativos: o nome de um item desativado pode ser usado de novo
+CREATE UNIQUE INDEX IF NOT EXISTS uk_itens_estoque_nome_lower
+    ON itens_estoque (LOWER(nome)) WHERE ativo;

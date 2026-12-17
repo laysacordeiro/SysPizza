@@ -20,7 +20,8 @@ public class CorsConfig {
 
         configuration.setAllowedOrigins(
             List.of(
-                "http://localhost:4200"
+                "http://localhost:4200",
+                "http://localhost:5173"
             )
         );
 
