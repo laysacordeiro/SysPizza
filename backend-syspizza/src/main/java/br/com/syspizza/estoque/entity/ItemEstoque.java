@@ -23,6 +23,11 @@ public class ItemEstoque {
     private String nome;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20, columnDefinition = "varchar(20) default 'OUTROS'")
+    @Builder.Default
+    private CategoriaEstoque categoria = CategoriaEstoque.OUTROS;
+
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private UnidadeMedida unidade;
 

@@ -94,7 +94,8 @@ public class SecurityConfig {
                 // Abertura do WebSocket. O token é conferido logo depois,
                 // na mensagem CONNECT (ver JwtChannelInterceptor)
                 .requestMatchers(
-                    "/ws"
+                    "/ws",
+                    "/ws/**"
                 ).permitAll()
 
                 // Futuramente Swagger

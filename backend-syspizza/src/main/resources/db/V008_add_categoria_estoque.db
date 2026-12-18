@@ -1,0 +1,10 @@
+-- Pode rodar mais de uma vez sem erro
+ALTER TABLE itens_estoque
+    ADD COLUMN IF NOT EXISTS categoria VARCHAR(20) NOT NULL DEFAULT 'OUTROS';
+
+ALTER TABLE itens_estoque
+    DROP CONSTRAINT IF EXISTS ck_item_estoque_categoria;
+
+ALTER TABLE itens_estoque
+    ADD CONSTRAINT ck_item_estoque_categoria
+    CHECK (categoria IN ('INGREDIENTES', 'BEBIDAS', 'EMBALAGENS', 'OUTROS'));

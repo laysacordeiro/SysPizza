@@ -53,6 +53,7 @@ public class EstoqueService {
         ItemEstoque item = itemRepository.save(
             ItemEstoque.builder()
                 .nome(nome)
+                .categoria(request.categoria())
                 .unidade(request.unidade())
                 .quantidade(request.quantidade())
                 .quantidadeMinima(request.quantidadeMinima())
@@ -112,6 +113,9 @@ public class EstoqueService {
         SituacaoEstoque anterior = item.getSituacao();
 
         item.setNome(nome);
+        if (request.categoria() != null) {
+            item.setCategoria(request.categoria());
+        }
         item.setQuantidadeMinima(request.quantidadeMinima());
         itemRepository.save(item);
 
