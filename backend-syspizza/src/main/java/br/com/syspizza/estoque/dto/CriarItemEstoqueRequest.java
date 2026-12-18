@@ -1,6 +1,7 @@
 package br.com.syspizza.estoque.dto;
 
 import br.com.syspizza.estoque.entity.UnidadeMedida;
+import br.com.syspizza.estoque.entity.CategoriaEstoque;
 
 import jakarta.validation.constraints.*;
 
@@ -11,6 +12,9 @@ public record CriarItemEstoqueRequest(
     @NotBlank(message = "O nome do item é obrigatório")
     @Size(max = 100, message = "O nome deve ter no máximo 100 caracteres")
     String nome,
+
+    @NotNull(message = "A categoria é obrigatória")
+    CategoriaEstoque categoria,
 
     @NotNull(message = "A unidade é obrigatória")
     UnidadeMedida unidade,

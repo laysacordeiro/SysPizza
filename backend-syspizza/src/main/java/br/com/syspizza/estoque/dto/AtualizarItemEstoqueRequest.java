@@ -1,5 +1,7 @@
 package br.com.syspizza.estoque.dto;
 
+import br.com.syspizza.estoque.entity.CategoriaEstoque;
+
 import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
@@ -11,6 +13,9 @@ public record AtualizarItemEstoqueRequest(
     @NotBlank(message = "O nome do item é obrigatório")
     @Size(max = 100, message = "O nome deve ter no máximo 100 caracteres")
     String nome,
+
+    // Opcional: sem categoria, o item mantém a que já tem
+    CategoriaEstoque categoria,
 
     @NotNull(message = "A quantidade mínima é obrigatória")
     @PositiveOrZero(message = "A quantidade mínima não pode ser negativa")

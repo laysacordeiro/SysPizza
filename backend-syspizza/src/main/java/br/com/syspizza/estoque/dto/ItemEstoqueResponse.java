@@ -1,6 +1,7 @@
 package br.com.syspizza.estoque.dto;
 
 import br.com.syspizza.estoque.entity.ItemEstoque;
+import br.com.syspizza.estoque.entity.CategoriaEstoque;
 import br.com.syspizza.estoque.entity.SituacaoEstoque;
 import br.com.syspizza.estoque.entity.UnidadeMedida;
 
@@ -12,6 +13,8 @@ public record ItemEstoqueResponse(
     Long id,
 
     String nome,
+
+    CategoriaEstoque categoria,
 
     UnidadeMedida unidade,
 
@@ -30,6 +33,7 @@ public record ItemEstoqueResponse(
         return new ItemEstoqueResponse(
             item.getId(),
             item.getNome(),
+            item.getCategoria(),
             item.getUnidade(),
             item.getQuantidade(),
             item.getQuantidadeMinima(),

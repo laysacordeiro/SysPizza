@@ -1,0 +1,18 @@
+# Dependências e builds
+node_modules/
+dist/
+target/
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Arquivos locais de ferramentas
+.idea/
+.vscode/
+.DS_Store
+.aws/
+.codex/
+.agents/
+Claude outputs/

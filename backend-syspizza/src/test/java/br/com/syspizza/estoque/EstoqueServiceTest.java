@@ -1,7 +1,10 @@
 package br.com.syspizza.estoque;
 
 import br.com.syspizza.common.exception.BusinessException;
+import br.com.syspizza.estoque.dto.AtualizarItemEstoqueRequest;
+import br.com.syspizza.estoque.dto.CriarItemEstoqueRequest;
 import br.com.syspizza.estoque.dto.MovimentacaoRequest;
+import br.com.syspizza.estoque.entity.CategoriaEstoque;
 import br.com.syspizza.estoque.entity.ItemEstoque;
 import br.com.syspizza.estoque.entity.SituacaoEstoque;
 import br.com.syspizza.estoque.entity.TipoMovimentacao;
@@ -93,6 +96,39 @@ class EstoqueServiceTest {
 
         assertEquals(new BigDecimal("10.000"), farinha.getQuantidade());
         verify(movimentacoes, never()).save(any());
+    }
+
+    @Test
+    void cadastraComACategoriaInformada() {
+
+        when(itens.save(any(ItemEstoque.class))).thenAnswer(chamada -> chamada.getArgument(0));
+
+        var resposta = service.criar(
+            new CriarItemEstoqueRequest(
+                "Coca-Cola 2L",
+                CategoriaEstoque.BEBIDAS,
+                UnidadeMedida.UNIDADE,
+                new BigDecimal("12"),
+                new BigDecimal("6")
+            ),
+            CPF
+        );
+
+        assertEquals(CategoriaEstoque.BEBIDAS, resposta.categoria());
+    }
+
+    @Test
+    void trocaACategoriaSoQuandoInformada() {
+
+        service.atualizar(1L, new AtualizarItemEstoqueRequest(
+            "Farinha", CategoriaEstoque.INGREDIENTES, new BigDecimal("4")
+        ));
+        assertEquals(CategoriaEstoque.INGREDIENTES, farinha.getCategoria());
+
+        service.atualizar(1L, new AtualizarItemEstoqueRequest(
+            "Farinha", null, new BigDecimal("4")
+        ));
+        assertEquals(CategoriaEstoque.INGREDIENTES, farinha.getCategoria());
     }
 
     private SituacaoEstoque sair(String quantidade) {
